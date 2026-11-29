@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "results": [
+    {
+      "url": "https://robert-gregg-1.github.io/NBAContractLab/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://github.com/Robert-Gregg-1/NBAContractLab",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://robert-gregg-1.github.io/NBAContractLab/checkpoints/part-iii-p308/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.loom.com/share/4d7670b5e6ee450b8a51ad8536928212",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ]
+}

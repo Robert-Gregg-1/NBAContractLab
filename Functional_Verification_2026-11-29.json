@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-29",
+  "interface": "P4.32",
+  "pricingModel": "P4.25",
+  "input": {
+    "file": "User-supplied GitHub index.html",
+    "sha256": "91b9c9663085844b71aa28ec80f6f0e40f79448c3b14347a061b20f78ef5d355",
+    "matchesP431Handoff": true
+  },
+  "actualSoftwareResults": {
+    "suite": "source/test_ui.mjs executed against standalone index.html with a DOM adapter",
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "playerSelections": 437,
+    "supportedValuesMatched": 343,
+    "salaryReferencesChecked": 280,
+    "MikalFourToThreeYearCheckPassed": true,
+    "exportVersionAndFilenameMatch": true
+  },
+  "unchanged": {
+    "pricingDataAndPredictionPrefix": true,
+    "fourOriginalBaseStyleSheets": true,
+    "allOriginalApplicationCodeExceptExportFilename": true,
+    "newModelFits": 0,
+    "historicalEvaluationScores": true
+  },
+  "userEvidence": {
+    "filename": "IMG_4155.png",
+    "sha256": "5b7831670879781ae85db39926fa13b369d391232c4140ec689325d4a80cfee3",
+    "observation": "P4.31 mobile Contract Breakdown wraps Season/Age headers, years, total and AAV mid-word or mid-number",
+    "deviceAndBrowser": "not supplied",
+    "scope": "specific observed rendering defect; not a full scored phone test"
+  },
+  "renderingChecks": {
+    "realBrowserPasses": 0,
+    "reason": "No Chromium executable installed; system wrapper lacks binary; browser download blocked by HTTP403",
+    "correctedPhysicalPhoneReview": "pending"
+  },
+  "publication": "No GitHub commit, live Notion edit or Drive upload performed. Public URL retrieval blocked here; user-supplied GitHub artifact was inspected."
+}

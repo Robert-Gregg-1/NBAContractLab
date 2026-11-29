@@ -1,5 +1,5 @@
 {
-  "interfaceRevision": "P4.31",
+  "interfaceRevision": "P4.32",
   "pricingModel": "P4.25",
   "learnedDataAndPredictionCodeByteIdentical": true,
   "sourcePrefixSHA256": "597c8d2364823dbd9f76857c1ec280e95e6cea548df87ab84ac3edfed445ffa4",
@@ -12,13 +12,13 @@
   "summaryProseOutsideCardGrid": true,
   "publicDeploymentPerformed": false,
   "browserRenderingVerified": false,
-  "htmlSHA256": "91b9c9663085844b71aa28ec80f6f0e40f79448c3b14347a061b20f78ef5d355",
-  "preparedDate": "2026-11-22",
+  "htmlSHA256": "13cf53e6aa2f73f0347f2ea96a18c0cf7d3bada01e25089b5198f0670bc964e2",
+  "preparedDate": "2026-11-29",
   "supportedQuotes": 343,
   "modelCoverageHolds": 2,
   "performanceInputHolds": 92,
-  "automatedInterfaceChecks": 14,
-  "checksPassed": 14,
+  "automatedInterfaceChecks": 15,
+  "checksPassed": 15,
   "checksFailed": 0,
   "predictionDollarComparisons": 343,
   "physicalPhoneTest": false,
@@ -45,5 +45,18 @@
   "capitalizedDetailsHeadings": [
     "About This Estimate",
     "How The Model Works"
-  ]
+  ],
+  "inputP431SHA256": "91b9c9663085844b71aa28ec80f6f0e40f79448c3b14347a061b20f78ef5d355",
+  "inputMatchesPriorP431Handoff": true,
+  "mobileContractBreakdown": "680px minimum table at widths up to 767px, scoped horizontal scrolling, no mid-value wrapping",
+  "mobileScreenshotReview": "User supplied physical-phone screenshot identifies a P4.31 wrapping failure; corrected physical-phone review pending",
+  "exportFilenameRevision": "P4_32",
+  "changesSinceP431": [
+    "Mobile contract table scrolling and no-wrap cells",
+    "Named keyboard-focusable table region and mobile scroll hint",
+    "Corrected scenario export filename version"
+  ],
+  "browserAttempt20261129": "Bundled browser executables missing; system wrapper has no binary; attempted browser download blocked by HTTP403",
+  "desktopBrowserTest": false,
+  "mobileBrowserEmulationTest": false
 }
