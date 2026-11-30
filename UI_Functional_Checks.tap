@@ -1,23 +1,100 @@
-✔ The only product view is projected 2027-28 value, with an optional salary reference (521.106341ms)
-✔ A supported under-contract player can build a hypothetical schedule (122.634186ms)
-✔ Contract term and raises change totals without changing first-year market value (63.034888ms)
-✔ The entered cap scales value while cap growth affects later schedule percentages (118.764094ms)
-✔ Missing prior salary remains explicitly imputed, without requiring a current deal (109.225818ms)
-✔ All437 profiles initialize; all343 supported values match retained 2027-28 prices (1788.398125ms)
-✔ Elite coverage holds do not substitute signed extensions for model values (57.944497ms)
-✔ Niang keeps older statistics without inventing a new market estimate (43.96265ms)
-✔ Each observed statistical group supplies twelve cards; model inputs remain inspectable (55.133549ms)
-✔ All30 team filters and keyboard tab handlers still work (47.372002ms)
-✔ Scenario export states the hypothetical scope, fixed snapshot and interface version (44.00304ms)
-✔ Invalid contract controls clear totals and block an export (78.017539ms)
-✔ The optional salary card shows 2026-27 base, excluding AAV and cap-hit substitutes (51.965485ms)
-✔ Missing optional salary references never prevent a supported hypothetical contract (43.771137ms)
-✔ The Mikal Bridges recording path reconciles four and three year contracts (70.545199ms)
-ℹ tests 15
-ℹ suites 0
-ℹ pass 15
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 4269.131125
+TAP version 13
+# Subtest: The only product view is projected 2027-28 value, with an optional salary reference
+ok 1 - The only product view is projected 2027-28 value, with an optional salary reference
+  ---
+  duration_ms: 504.706164
+  type: 'test'
+  ...
+# Subtest: A supported under-contract player can build a hypothetical schedule
+ok 2 - A supported under-contract player can build a hypothetical schedule
+  ---
+  duration_ms: 114.327233
+  type: 'test'
+  ...
+# Subtest: Contract term and raises change totals without changing first-year market value
+ok 3 - Contract term and raises change totals without changing first-year market value
+  ---
+  duration_ms: 60.266875
+  type: 'test'
+  ...
+# Subtest: The entered cap scales value while cap growth affects later schedule percentages
+ok 4 - The entered cap scales value while cap growth affects later schedule percentages
+  ---
+  duration_ms: 103.934263
+  type: 'test'
+  ...
+# Subtest: Missing prior salary remains explicitly imputed, without requiring a current deal
+ok 5 - Missing prior salary remains explicitly imputed, without requiring a current deal
+  ---
+  duration_ms: 100.761001
+  type: 'test'
+  ...
+# Subtest: All437 profiles initialize; all343 supported values match retained 2027-28 prices
+ok 6 - All437 profiles initialize; all343 supported values match retained 2027-28 prices
+  ---
+  duration_ms: 1626.246394
+  type: 'test'
+  ...
+# Subtest: Elite coverage holds do not substitute signed extensions for model values
+ok 7 - Elite coverage holds do not substitute signed extensions for model values
+  ---
+  duration_ms: 58.490108
+  type: 'test'
+  ...
+# Subtest: Niang keeps older statistics without inventing a new market estimate
+ok 8 - Niang keeps older statistics without inventing a new market estimate
+  ---
+  duration_ms: 42.602523
+  type: 'test'
+  ...
+# Subtest: Each observed statistical group supplies twelve cards; model inputs remain inspectable
+ok 9 - Each observed statistical group supplies twelve cards; model inputs remain inspectable
+  ---
+  duration_ms: 55.622287
+  type: 'test'
+  ...
+# Subtest: All30 team filters and keyboard tab handlers still work
+ok 10 - All30 team filters and keyboard tab handlers still work
+  ---
+  duration_ms: 49.495667
+  type: 'test'
+  ...
+# Subtest: Scenario export states the hypothetical scope, fixed snapshot and interface version
+ok 11 - Scenario export states the hypothetical scope, fixed snapshot and interface version
+  ---
+  duration_ms: 50.583445
+  type: 'test'
+  ...
+# Subtest: Invalid contract controls clear totals and block an export
+ok 12 - Invalid contract controls clear totals and block an export
+  ---
+  duration_ms: 77.146428
+  type: 'test'
+  ...
+# Subtest: The optional salary card shows 2026-27 base, excluding AAV and cap-hit substitutes
+ok 13 - The optional salary card shows 2026-27 base, excluding AAV and cap-hit substitutes
+  ---
+  duration_ms: 50.447134
+  type: 'test'
+  ...
+# Subtest: Missing optional salary references never prevent a supported hypothetical contract
+ok 14 - Missing optional salary references never prevent a supported hypothetical contract
+  ---
+  duration_ms: 43.342417
+  type: 'test'
+  ...
+# Subtest: The Mikal Bridges recording path reconciles four and three year contracts
+ok 15 - The Mikal Bridges recording path reconciles four and three year contracts
+  ---
+  duration_ms: 74.925935
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4023.618098

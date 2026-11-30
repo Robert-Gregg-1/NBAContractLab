@@ -100,7 +100,7 @@ test('All30 team filters and keyboard tab handlers still work',()=>{
  x.el('tab-btn-1').fire('keydown',{key:'ArrowRight'});assert.equal(x.document.activeElement.id,'tab-btn-2');assert.equal(x.el('tab-btn-2').getAttribute('aria-selected'),'true');
 });
 test('Scenario export states the hypothetical scope, fixed snapshot and interface version',async()=>{
- const x=load();x.el('export-scenario').click();const d=JSON.parse(await x.downloads[0].blob.text());assert.equal(d.interfaceRevision,'P4.32');assert.match(x.downloads[0].filename,/_P4_32\.json$/);assert.equal(d.model.revision,'P4.25');assert.equal(d.target.firstSeason,'2027-28');assert.match(d.valueView.label,/Projected First-Year Market Value/);assert.equal(d.valueView.ageHeldAtSnapshot,true);assert.match(d.valuationScope,/no actual next-contract/);
+ const x=load();x.el('export-scenario').click();const d=JSON.parse(await x.downloads[0].blob.text());assert.equal(d.interfaceRevision,'P4.33');assert.match(x.downloads[0].filename,/_P4_33\.json$/);assert.equal(d.model.revision,'P4.25');assert.equal(d.target.firstSeason,'2027-28');assert.match(d.valueView.label,/Projected First-Year Market Value/);assert.equal(d.valueView.ageHeldAtSnapshot,true);assert.match(d.valuationScope,/no actual next-contract/);
 });
 test('Invalid contract controls clear totals and block an export',()=>{
  const x=load();x.input('years','0');assert.equal(x.el('input-error').hidden,false);assert.equal(x.el('hero-yr1').textContent,'—');assert.equal(x.el('export-scenario').disabled,true);x.input('years','4');assert.equal(x.el('input-error').hidden,true);assert.ok(x.api.getState().schedule.totalValue>0);
@@ -120,10 +120,10 @@ test('Missing optional salary references never prevent a supported hypothetical 
 test('The Mikal Bridges recording path reconciles four and three year contracts',()=>{
  const x=load(false);x.api.selectCase('roster-mikalbridges');
  const before=x.api.getState(),salary=before.prediction.baselineSalary;
- assert.equal(before.schedule.years,4);assert.equal(salary,byid.get('roster-mikalbridges').futureCapSalary);
+ assert.equal(before.schedule.years,4);assert.equal(x.el('ledger-years').textContent,'4 yrs');assert.equal(salary,byid.get('roster-mikalbridges').futureCapSalary);
  const salaryReference=x.el('current-salary').textContent;
  x.input('years','3');const after=x.api.getState();
- assert.equal(after.prediction.baselineSalary,salary);assert.equal(after.schedule.annual.length,3);
+ assert.equal(after.prediction.baselineSalary,salary);assert.equal(after.schedule.annual.length,3);assert.equal(x.el('ledger-years').textContent,'3 yrs');
  assert.equal((x.el('ledger-body').innerHTML.match(/<tr>/g)||[]).length,3);
  const independentlyRoundedTotal=Math.round(salary*(1+1.05+1.10));
  assert.equal(after.schedule.totalValue,independentlyRoundedTotal);
@@ -132,4 +132,6 @@ test('The Mikal Bridges recording path reconciles four and three year contracts'
  assert.equal(x.el('current-salary').textContent,salaryReference);
  assert.ok(after.schedule.totalValue<before.schedule.totalValue);
  assert.ok(after.schedule.aav<before.schedule.aav);
+ x.input('years','1');assert.equal(x.el('ledger-years').textContent,'1 yr');assert.equal(x.api.getState().prediction.baselineSalary,salary);
+ x.input('years','5');assert.equal(x.el('ledger-years').textContent,'5 yrs');assert.equal(x.api.getState().schedule.annual.length,5);assert.equal(x.api.getState().prediction.baselineSalary,salary);
 });

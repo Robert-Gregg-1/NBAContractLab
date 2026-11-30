@@ -184,7 +184,7 @@ function ledgerAge(season){
 }
 function renderSchedule(){
  $('ledger-body').innerHTML=schedule.annual.map(r=>`<tr><td>${r.season}</td><td>${ledgerAge(r.season)}</td><td>${dollars(r.base)}</td><td>${percent(r.base/r.cap,2)}</td><td><span class="lab-chip ${r.option==='none'?'':'blue'}">${r.option==='none'?'Scheduled':r.option==='player'?'Player Option':'Team Option'}</span></td></tr>`).join('');
- $('ledger-years').textContent=`${schedule.years} ${schedule.years===1?'Year':'Years'}`;
+ $('ledger-years').textContent=`${schedule.years} ${schedule.years===1?'yr':'yrs'}`;
  $('ledger-total-base').textContent=dollars(schedule.totalValue);
  $('ledger-avg-pct').textContent=`Avg: ${percent(schedule.annual.reduce((a,r)=>a+r.base/r.cap,0)/schedule.years,2)}`;
  $('ledger-aav-foot').textContent=`${dollars(schedule.aav)} AAV`;
@@ -241,7 +241,7 @@ function downloadScenario(){
  downloadJSON({project:'NBA Contract Lab',version:data.version,interfaceRevision:ui.interfaceRevision,exportedAt:new Date().toISOString(),
   target:{id:activeCase.id,player:activeCase.player,mode:activeCase.mode,firstSeason:activeCase.firstSeason},
   roster:{asOfDate:data.rosterSnapshot.asOfDate,team:activeRoster.team,source:activeRoster.source,membershipIndependentlyVerified:false},
-  model:data.model,modelSettings:{fixedRecency:0.65,playoffInfluence:0},inputProfile:bundle.profiles[activeCase.playerId],snapshotPolicy:bundle.policy,valuationScope:'Hypothetical full-season-equivalent market value; no actual next-contract, free-agent-date, future-performance or prorated-offer forecast',valueView:{mode:valuationMode,...activeValueView(),enteredCap:numeric('cap-input')*1e6,ageHeldAtSnapshot:true,performanceHeldAtSnapshot:true},baseline:prediction,contract:schedule,currentSalaryReference:ui.currentSalaryReferences?.[activeCase.playerId]??null,currentSalaryReferenceUsedForPrediction:false,limitations:data.limitations},`NBA_Contract_Lab_${activeCase.id}_P4_32.json`);
+  model:data.model,modelSettings:{fixedRecency:0.65,playoffInfluence:0},inputProfile:bundle.profiles[activeCase.playerId],snapshotPolicy:bundle.policy,valuationScope:'Hypothetical full-season-equivalent market value; no actual next-contract, free-agent-date, future-performance or prorated-offer forecast',valueView:{mode:valuationMode,...activeValueView(),enteredCap:numeric('cap-input')*1e6,ageHeldAtSnapshot:true,performanceHeldAtSnapshot:true},baseline:prediction,contract:schedule,currentSalaryReference:ui.currentSalaryReferences?.[activeCase.playerId]??null,currentSalaryReferenceUsedForPrediction:false,limitations:data.limitations},`NBA_Contract_Lab_${activeCase.id}_P4_33.json`);
 }
 function init(){
  try{

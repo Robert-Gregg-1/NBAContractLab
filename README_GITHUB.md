@@ -1,8 +1,8 @@
-# NBA Contract Lab P4.32 Mobile Contract Breakdown Fix
+# NBA Contract Lab P4.33 Mobile Contract Breakdown Fix
 
 Prepared November 29, 2026. Pricing remains P4.25.
 
-Open index.html in a browser. The attached P4.31 file matched the prior handoff exactly. This update gives the Contract Breakdown table a horizontal scrolling area on narrow screens, keeps labels and full currency values on single lines, adds a short mobile scrolling hint and names the scroll region for keyboard/screen-reader access. Desktop presentation is retained. Exported contract filenames now match P4.32.
+Open index.html in a browser. The attached P4.31 file matched the prior handoff exactly. This update gives the Contract Breakdown table a horizontal scrolling area on narrow screens, keeps labels and full currency values on single lines, adds a short mobile scrolling hint and names the scroll region for keyboard/screen-reader access. The readable table width applies regardless of the viewport breakpoint. The footer uses 1 yr / 2–5 yrs; shortening this label does not change any calculation. Exported contract filenames now match P4.33.
 
 To update the visible website, replace the GitHub Pages publishing directory's index.html with this complete index.html. It contains all app code/data/styles, so separate app/CSS files are not needed to run it. No deployment was performed here. Keep the original P4.31 artifact as checkpoint history.
 

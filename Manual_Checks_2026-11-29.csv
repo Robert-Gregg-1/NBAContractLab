@@ -1,8 +1,9 @@
 id,build,check,expected,actual_status,evidence_or_notes
 P431-OBS01,P4.31,Contract Breakdown on phone,"Readable complete labels, years, total and AAV",OBSERVED FAILURE,User-supplied IMG_4155.png shows mid-word and mid-number wrapping. Device/browser not supplied.
-P432-SW01,P4.32,Software controls and pricing regression,"Current selections, quotes, controls, reference salaries and exports reconcile",15 PASSED; 0 FAILED,DOM-adapter execution; not browser rendering or physical keyboard use. See UI_Functional_Checks.tap.
-P432-M01,P4.32,Corrected phone table,Swipe within table to see all columns; no broken words or currency values,PENDING,"Enter actual device/browser, date and screenshot after opening the replacement index."
-P432-M02,P4.32,Phone contract controls,"One-, three- and five-year schedules; option labels and export remain usable",PENDING,Record actual action and result.
-P432-M03,P4.32,Real keyboard use,Reach named table region; scroll it and operate selector/tabs/controls,PENDING,Record actual keyboard/browser result.
-P432-M04,P4.32,Published build and archive access,Open latest live build and preserved Part III archive signed out,PENDING,No public deployment/access pass claimed here.
-P432-M05,P4.32,Final predictive/participant evaluation,Use the declared protocol and record actual outcomes and exclusions,PENDING,No new predictive or participant results from this presentation fix.
+FOLLOWUP-OBS02,not identified,Follow-up portrait-phone screenshot,"Season, Age, season values, term, total and AAV stay together",OBSERVED FAILURE,"User-supplied File.png still shows wrapping; loaded build, device and browser unconfirmed. Do not attribute this screenshot to P4.32 without a version check."
+P433-SW01,P4.33,Software controls and pricing regression,"Current selections, quotes, controls, reference salaries and exports reconcile",15 PASSED; 0 FAILED,DOM-adapter execution; not browser rendering or physical keyboard use. See UI_Functional_Checks.tap.
+P433-M01,P4.33,Corrected phone table,"Swipe within table to see all columns; Season/Age, seasons, X yrs, total and AAV remain on one line",PENDING,Enter actual device/browser and result after publishing P4.33. Confirm exported filename ends P4_33.json.
+P433-M02,P4.33,Phone contract controls,"One-, three- and five-year schedules; option labels and export remain usable",PENDING,Record actual action and result.
+P433-M03,P4.33,Real keyboard use,Reach named table region; scroll it and operate selector/tabs/controls,PENDING,Record actual keyboard/browser result.
+P433-M04,P4.33,Published build and archive access,Open latest live build and preserved Part III archive signed out,PENDING,No public deployment/access pass claimed here.
+P433-M05,P4.33,Final predictive/participant evaluation,Use the declared protocol and record actual outcomes and exclusions,PENDING,No new predictive or participant results from this presentation fix.
