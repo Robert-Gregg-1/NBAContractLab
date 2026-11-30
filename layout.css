@@ -111,19 +111,25 @@ main#main{padding-top:0!important}
 }
 
 
-/* P4.33: keep contract columns intact even in a narrow desktop container. */
+/* P5.01: fitted desktop columns; the wide swipe table is mobile only. */
 #contract-breakdown-panel{min-width:0}
 #ledger-scroll{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 #ledger-scroll:focus-visible{outline:2px solid #b0c6ff;outline-offset:-2px}
-#contract-breakdown-panel .lab-ledger{min-width:720px!important;width:100%;table-layout:fixed}
+#contract-breakdown-panel .lab-ledger{min-width:0!important;width:100%;table-layout:auto}
 #contract-breakdown-panel .lab-ledger th,
 #contract-breakdown-panel .lab-ledger td,
-#contract-breakdown-panel .lab-ledger tfoot td{
- white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;
-}
+#contract-breakdown-panel .lab-ledger tfoot td{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important}
+#contract-breakdown-panel .lab-chip{white-space:nowrap}
 .lab-ledger-caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .lab-ledger-scroll-hint{display:none}
+@media(min-width:768px){
+ #contract-breakdown-panel .lab-ledger col{width:auto!important}
+}
+@media(min-width:768px) and (max-width:1279px){
+ #projection-layout{grid-template-columns:minmax(0,1fr)}
+}
 @media(max-width:767px){
+ #contract-breakdown-panel .lab-ledger{min-width:720px!important;table-layout:fixed}
  #contract-breakdown-panel .lab-ledger-scroll-hint{display:block;margin:10px 0 8px;color:#a6a9b9;font:400 11px/17px Inter,system-ui,sans-serif}
  #contract-breakdown-panel #export-scenario{min-height:32px;white-space:nowrap}
 }

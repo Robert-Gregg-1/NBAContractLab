@@ -100,7 +100,7 @@ test('All30 team filters and keyboard tab handlers still work',()=>{
  x.el('tab-btn-1').fire('keydown',{key:'ArrowRight'});assert.equal(x.document.activeElement.id,'tab-btn-2');assert.equal(x.el('tab-btn-2').getAttribute('aria-selected'),'true');
 });
 test('Scenario export states the hypothetical scope, fixed snapshot and interface version',async()=>{
- const x=load();x.el('export-scenario').click();const d=JSON.parse(await x.downloads[0].blob.text());assert.equal(d.interfaceRevision,'P4.33');assert.match(x.downloads[0].filename,/_P4_33\.json$/);assert.equal(d.model.revision,'P4.25');assert.equal(d.target.firstSeason,'2027-28');assert.match(d.valueView.label,/Projected First-Year Market Value/);assert.equal(d.valueView.ageHeldAtSnapshot,true);assert.match(d.valuationScope,/no actual next-contract/);
+ const x=load();x.el('export-scenario').click();const d=JSON.parse(await x.downloads[0].blob.text());assert.equal(d.interfaceRevision,'P5.01');assert.match(x.downloads[0].filename,/_P5_01\.json$/);assert.equal(d.model.revision,'P4.25');assert.equal(d.target.firstSeason,'2027-28');assert.match(d.valueView.label,/Projected First-Year Market Value/);assert.equal(d.valueView.ageHeldAtSnapshot,true);assert.match(d.valuationScope,/no actual next-contract/);
 });
 test('Invalid contract controls clear totals and block an export',()=>{
  const x=load();x.input('years','0');assert.equal(x.el('input-error').hidden,false);assert.equal(x.el('hero-yr1').textContent,'—');assert.equal(x.el('export-scenario').disabled,true);x.input('years','4');assert.equal(x.el('input-error').hidden,true);assert.ok(x.api.getState().schedule.totalValue>0);

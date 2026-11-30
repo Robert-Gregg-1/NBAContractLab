@@ -1,0 +1,11 @@
+id,build,check,expected,actual_status,evidence_or_notes
+P431-OBS01,P4.31,Contract Breakdown on phone,"Readable complete labels, years, total and AAV",OBSERVED FAILURE,User-supplied IMG_4155.png shows mid-word and mid-number wrapping. Device/browser not supplied.
+FOLLOWUP-OBS02,not identified,Follow-up portrait-phone screenshot,"Season, Age, season values, term, total and AAV stay together",OBSERVED FAILURE,"User-supplied File.png still shows wrapping; loaded build, device and browser unconfirmed. Do not attribute this screenshot to P4.32 without a version check."
+P433-DESKTOP-OBS,P4.33 per preceding handoff; exact loaded build not independently identified,Desktop contract table recording,Readable complete columns without required sideways movement,OBSERVED FINDING,User supplied 3.9-second 1022×490 recording; frames at 0.2s and 2.2s show horizontal scroll and clipped columns. User reports liking the mobile swipe table.
+P501-SW01,P5.01,Software controls and pricing regression,"Current selections, quotes, controls, reference salaries and exports reconcile",15 PASSED; 0 FAILED,DOM-adapter execution; not browser rendering or physical keyboard use. See UI_Functional_Checks.tap.
+P501-D01,P5.01,Desktop after-change layout,All columns and footer fit without horizontal movement; laptop panels stack below 1280px,PENDING,"Check at normal browser zoom and enter viewport, browser and actual result."
+P501-M01,P5.01,Corrected phone table,"Swipe within table to see all columns; Season/Age, seasons, X yrs, total and AAV remain on one line",PENDING,Enter actual device/browser and result after opening P5.01. Verify export filename ends P5_01.json.
+P501-M02,P5.01,Phone contract controls,"One-, three- and five-year schedules; option labels and export remain usable",PENDING,Record actual action and result.
+P501-M03,P5.01,Real keyboard use,Reach named table region; scroll it and operate selector/tabs/controls,PENDING,Record actual keyboard/browser result.
+P501-M04,P5.01,Published build and archive access,Open latest live build and preserved Part III archive signed out,PENDING,No public deployment/access pass claimed here.
+P501-M05,P5.01,Final predictive/participant evaluation,Use the declared protocol and record actual outcomes and exclusions,PENDING,No new predictive or participant results from this presentation fix.

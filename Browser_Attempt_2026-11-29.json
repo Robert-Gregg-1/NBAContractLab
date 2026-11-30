@@ -1,5 +1,7 @@
 {
+  "checkpoint": "Part V",
+  "interface": "P5.01",
   "realBrowserPass": false,
-  "correctedPhysicalPhonePass": "pending",
-  "reason": "No usable browser executable was available during the earlier November 29 attempt; download was blocked. No new browser pass is claimed."
+  "note": "No usable real-browser executable was available in prior November 29 attempts; no browser rendering pass is claimed for P5.01.",
+  "afterStateReview": "User desktop and phone checks pending after opening this copy."
 }
