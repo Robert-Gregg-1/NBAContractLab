@@ -1,15 +1,34 @@
-# Editable website sources
+# NBA Contract Lab — F6.01
 
-The complete site and model/data snapshot are embedded in ../index.html. Open that HTML directly to run it; no install is needed.
+This is the final supplied standalone website. It presents hypothetical 2027–28 first-year market value and retains the P4.25 pricing model. It is self-contained: open `index.html` in a modern browser; no local server or package installation is required.
 
-app.mjs contains the interface and presentation behavior. layout.css contains only the P5.01 layout overrides; four original P3.08 style sheets remain embedded unchanged. Neither editable file contains a newly fitted pricing model.
+## Current scope
 
-To update the UI: edit app.mjs or layout.css, then run `python3 source/rebuild_ui.py` from the publication folder (Python and lxml required only for rebuilding). It retains the embedded model, fit parameters and data, replaces the UI code/CSS, and updates the publication hash.
+- 437 roster profiles and 437 displayed current-season salary references
+- 343 supported experimental salary estimates
+- 92 missing-input holds and 2 model-coverage holds, intentionally withheld
+- Current-salary references are display context, not model inputs
+- 14 automated interface checks pass
+- The saved browser workflow record contains nine scenarios and 29 passing assertions
 
-Run `node --test source/test_ui.mjs` from the publication folder to execute the DOM-adapter checks against the standalone HTML. review/dom_blueprint.json is the inspected DOM fixture from this build; regenerate it if element IDs or attributes are changed. The tests are software checks, not browser layout, phone or human usability tests.
+The 79-case price audit remains retrospective development evidence. Blind final predictive accuracy, calibrated ranges, complete CBA legality, visible phone acceptance and a scored participant study are not claimed.
 
-The original full research source archive remains a separate historical artifact. Current-contract source locators refer to that archive; contract and input review queues are under ../review.
+## Test and rebuild
 
-The P5.01 interface has optional current-season base salary references embedded separately from the learned model. These references never enter prediction calculations. The trained historical model remains unchanged in index.html.
+Run from this folder:
 
-This interface revision belongs to Part V; Part IV remains P4.31.
+```sh
+node --test source/test_ui.mjs
+```
+
+Rebuild the standalone HTML after an interface-source change:
+
+```sh
+python3 source/rebuild_ui.py
+```
+
+Rebuilding requires Python 3 and `lxml`. The source helper retains the supplied model/data prefix while rebuilding the UI layer. The full model/data snapshot remains embedded in `index.html`.
+
+## GitHub Pages
+
+To publish this build, replace the repository-root `index.html` with this file and commit the accompanying source/review/manifest files. Keep unrelated repository files and the P3.08 historical checkpoint. Then confirm the GitHub Pages Actions workflow succeeds and inspect the deployed page while signed out. A local package or successful Node test run alone does not prove that a public deployment has completed.

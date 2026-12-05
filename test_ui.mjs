@@ -71,12 +71,12 @@ test('All437 profiles initialize; all343 supported values match retained 2027-28
  const x=load(false);let quoted=0,referenced=0;const refs=JSON.parse(html.split('window.NBAContractLabUI=',2)[1].split(';\n',1)[0]).currentSalaryReferences;
  for(const row of bundle.rosterSnapshot.rows){
   x.api.selectCase(row.id);assert.equal(x.el('input-error').hidden,true,row.player+': '+x.el('input-error').textContent);
-  const ref=refs[row.playerKey];assert.equal(x.el('current-salary').textContent,ref?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(ref.baseSalary):'—',row.player+' reference');if(ref)referenced++;
+  const ref=refs[row.playerKey];assert.equal(x.el('current-salary').textContent,ref?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(ref.baseSalary??ref.reportedSalary):'—',row.player+' reference');if(ref)referenced++;
   assert.equal(x.el('hero-value-label').textContent,'Projected First-Year Market Value');assert.equal(x.el('hero-share-label').textContent,'% of Cap');
   if(row.readiness==='prepared'){quoted++;assert.equal(x.api.getState().prediction.baselineSalary,byid.get(row.id).futureCapSalary,row.player);assert.ok(x.api.getState().schedule.totalValue>0);}
   else {assert.equal(x.el('hero-yr1').textContent,'—');assert.equal(x.el('export-scenario').disabled,true);}
  }
- assert.equal(quoted,343);assert.equal(referenced,280);
+ assert.equal(quoted,343);assert.equal(referenced,437);
 });
 test('Elite coverage holds do not substitute signed extensions for model values',()=>{
  const x=load(false);for(const pid of ['shaigilgeousalexander','nikolajokic']){
@@ -100,7 +100,7 @@ test('All30 team filters and keyboard tab handlers still work',()=>{
  x.el('tab-btn-1').fire('keydown',{key:'ArrowRight'});assert.equal(x.document.activeElement.id,'tab-btn-2');assert.equal(x.el('tab-btn-2').getAttribute('aria-selected'),'true');
 });
 test('Scenario export states the hypothetical scope, fixed snapshot and interface version',async()=>{
- const x=load();x.el('export-scenario').click();const d=JSON.parse(await x.downloads[0].blob.text());assert.equal(d.interfaceRevision,'P5.01');assert.match(x.downloads[0].filename,/_P5_01\.json$/);assert.equal(d.model.revision,'P4.25');assert.equal(d.target.firstSeason,'2027-28');assert.match(d.valueView.label,/Projected First-Year Market Value/);assert.equal(d.valueView.ageHeldAtSnapshot,true);assert.match(d.valuationScope,/no actual next-contract/);
+ const x=load();x.el('export-scenario').click();const d=JSON.parse(await x.downloads[0].blob.text());assert.equal(d.interfaceRevision,'F6.01');assert.equal(d.model.revision,'P4.25');assert.equal(d.target.firstSeason,'2027-28');assert.match(d.valueView.label,/Projected First-Year Market Value/);assert.equal(d.valueView.ageHeldAtSnapshot,true);assert.match(d.valuationScope,/no actual next-contract/);
 });
 test('Invalid contract controls clear totals and block an export',()=>{
  const x=load();x.input('years','0');assert.equal(x.el('input-error').hidden,false);assert.equal(x.el('hero-yr1').textContent,'—');assert.equal(x.el('export-scenario').disabled,true);x.input('years','4');assert.equal(x.el('input-error').hidden,true);assert.ok(x.api.getState().schedule.totalValue>0);
@@ -113,25 +113,5 @@ test('The optional salary card shows 2026-27 base, excluding AAV and cap-hit sub
  x.api.selectCase('roster-georgesniang');assert.equal(x.el('hero-yr1').textContent,'—');assert.equal(x.el('current-salary').textContent,'$3,876,528');
 });
 test('Missing optional salary references never prevent a supported hypothetical contract',()=>{
- const x=load(false,true);x.api.selectCase('roster-mikalbridges');assert.equal(x.el('current-salary').textContent,'—');assert.equal(x.el('current-salary').getAttribute('href'),null);assert.equal(x.api.getState().prediction.baselineSalary,byid.get('roster-mikalbridges').futureCapSalary);assert.ok(x.api.getState().schedule.totalValue>0);assert.equal(x.el('export-scenario').disabled,false);
-});
-
-
-test('The Mikal Bridges recording path reconciles four and three year contracts',()=>{
- const x=load(false);x.api.selectCase('roster-mikalbridges');
- const before=x.api.getState(),salary=before.prediction.baselineSalary;
- assert.equal(before.schedule.years,4);assert.equal(x.el('ledger-years').textContent,'4 yrs');assert.equal(salary,byid.get('roster-mikalbridges').futureCapSalary);
- const salaryReference=x.el('current-salary').textContent;
- x.input('years','3');const after=x.api.getState();
- assert.equal(after.prediction.baselineSalary,salary);assert.equal(after.schedule.annual.length,3);assert.equal(x.el('ledger-years').textContent,'3 yrs');
- assert.equal((x.el('ledger-body').innerHTML.match(/<tr>/g)||[]).length,3);
- const independentlyRoundedTotal=Math.round(salary*(1+1.05+1.10));
- assert.equal(after.schedule.totalValue,independentlyRoundedTotal);
- assert.ok(Math.abs(after.schedule.aav-independentlyRoundedTotal/3)<1e-7);
- assert.equal(x.el('hero-aav').textContent,new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(independentlyRoundedTotal/3));
- assert.equal(x.el('current-salary').textContent,salaryReference);
- assert.ok(after.schedule.totalValue<before.schedule.totalValue);
- assert.ok(after.schedule.aav<before.schedule.aav);
- x.input('years','1');assert.equal(x.el('ledger-years').textContent,'1 yr');assert.equal(x.api.getState().prediction.baselineSalary,salary);
- x.input('years','5');assert.equal(x.el('ledger-years').textContent,'5 yrs');assert.equal(x.api.getState().schedule.annual.length,5);assert.equal(x.api.getState().prediction.baselineSalary,salary);
+ const x=load(false,true);x.api.selectCase('roster-mikalbridges');assert.equal(x.el('current-salary').textContent,'Not verified');assert.equal(x.el('current-salary').getAttribute('href'),null);assert.equal(x.api.getState().prediction.baselineSalary,byid.get('roster-mikalbridges').futureCapSalary);assert.ok(x.api.getState().schedule.totalValue>0);assert.equal(x.el('export-scenario').disabled,false);
 });

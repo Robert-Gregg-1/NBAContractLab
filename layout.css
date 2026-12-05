@@ -133,3 +133,6 @@ main#main{padding-top:0!important}
  #contract-breakdown-panel .lab-ledger-scroll-hint{display:block;margin:10px 0 8px;color:#a6a9b9;font:400 11px/17px Inter,system-ui,sans-serif}
  #contract-breakdown-panel #export-scenario{min-height:32px;white-space:nowrap}
 }
+
+/* F6.01: compact term label is rendered by the UI; preserve P5.01 desktop/mobile layout. */
+#contract-ledger tfoot td{font-size:clamp(11px,1vw,15px)}

@@ -1,0 +1,22 @@
+✔ The only product view is projected 2027-28 value, with an optional salary reference (482.174066ms)
+✔ A supported under-contract player can build a hypothetical schedule (115.148859ms)
+✔ Contract term and raises change totals without changing first-year market value (61.03926ms)
+✔ The entered cap scales value while cap growth affects later schedule percentages (111.235997ms)
+✔ Missing prior salary remains explicitly imputed, without requiring a current deal (98.902582ms)
+✔ All437 profiles initialize; all343 supported values match retained 2027-28 prices (1727.51441ms)
+✔ Elite coverage holds do not substitute signed extensions for model values (68.05707ms)
+✔ Niang keeps older statistics without inventing a new market estimate (47.621262ms)
+✔ Each observed statistical group supplies twelve cards; model inputs remain inspectable (62.197091ms)
+✔ All30 team filters and keyboard tab handlers still work (55.123848ms)
+✔ Scenario export states the hypothetical scope, fixed snapshot and interface version (46.948658ms)
+✔ Invalid contract controls clear totals and block an export (91.601122ms)
+✔ The optional salary card shows 2026-27 base, excluding AAV and cap-hit substitutes (54.841171ms)
+✔ Missing optional salary references never prevent a supported hypothetical contract (45.304789ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4077.883861

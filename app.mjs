@@ -1,6 +1,7 @@
+if(!Array.prototype.at){Object.defineProperty(Array.prototype,'at',{value:function(i){i=Math.trunc(i)||0;return this[i<0?this.length+i:i]},configurable:true,writable:true});}
 const data=window.NBAContractLabData,report=window.NBAContractLabReport,bundle=window.NBAContractLabPreview;
 const $=id=>document.getElementById(id);
-const dollars=n=>Number.isFinite(n)?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n):'—';
+const dollars=n=>Number.isFinite(n)?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:0}).format(n):'—';
 const millions=(n,d=2)=>Number.isFinite(n)?`$${(n/1e6).toFixed(d)}M`:'—';
 const percent=(n,d=1)=>Number.isFinite(n)?`${(n*100).toFixed(d)}%`:'—';
 const decimal=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'—';
@@ -39,7 +40,7 @@ function activeValueView(){return {...bundle.marketValueViews.samePlayer2027,lab
 function updateValueContext(){
  const cap=numeric('cap-input')*1e6;
  $('valuation-context').textContent='Projected First-Year Market Value is a hypothetical 2027–28 annual value under the entered cap; the default $176M cap is an assumption. Performance ends with 2025–26, and pricing age/information stay fixed at the supplied November 8, 2026 snapshot. No future development, actual next-contract timing, free agency or extension eligibility is forecast. Full CBA legality and a prorated current-season offer are not established.';
- $('cap-growth-explanation').textContent='Total Contract Value and AAV describe the editable hypothetical schedule, regardless of the player’s current deal. Salary change sets proposed raises; later cap growth changes schedule cap percentages. Current 2026–27 Salary is a separate recorded scheduled-base reference, excluding incentives. It is optional, does not change this projection, and is distinct from the reviewed 2025–26 prior-salary input used by the historical model.';
+ $('cap-growth-explanation').textContent='Total Contract Value and AAV describe the editable hypothetical schedule, regardless of the player’s current deal. Salary change sets proposed raises; later cap growth changes schedule cap percentages. Current 2026–27 Salary is a separate source-recorded reference. Most entries are scheduled base excluding incentives; entries supported by a provider salary summary are identified in the tooltip. References combine the archived records with additions checked December 4, 2026. It is optional, does not change this projection, and is distinct from the reviewed 2025–26 prior-salary input used by the historical model.';
  renderViewChrome();
 }
 
@@ -229,7 +230,7 @@ function renderEvaluation(){
  currentDiagnostics=[];newContractDiagnostics=[];
  $('diagnostic-summary').textContent=`Broader P4.26 retrospective audit: ${m.n} distinct players, ${millions(c.maeDollars,3)} versus ${millions(m.maeDollars,3)} mean absolute error for the older and retained P4.25 models. Current-model cap-share MAE is ${m.maeCapPP.toFixed(3)} percentage points. ${report.conditionalDollarReplays} dollar replays use first-year caps realized after signature. Lower salary tiers worsened; the larger high-salary group still has substantial underpricing. This expanded exposed audit is not a blind final test or a current-roster accuracy score. The production model was not tuned or replaced in this step.`;
  $('salary-tier-rows').innerHTML=Object.entries(report.bySalaryTier).map(([tier,v])=>{const a=v.p419_control,b=v.p425_current;return `<tr><td>${esc(({under5pct:'Under 5%', '5to15pct':'5% to under 15%', '15to25pct':'15% to under 25%', '25pctAndAbove':'25% and above'})[tier])}</td><td>${b.n}</td><td>${millions(a.maeDollars,3)}</td><td>${millions(b.maeDollars,3)}</td><td>${b.maeCapPP.toFixed(3)} pp</td></tr>`;}).join('');
- $('check-summary').textContent='The evidence pack contains the actual software checks and browser-attempt status. The hypothetical 2027–28 scenario retains the same model, performance and snapshot age. Signed contract references never enter prediction scores. Phone and participant tests remain pending.';
+ $('check-summary').textContent='The final evidence pack includes actual software checks and browser-engine workflow results. Browser print captures are labeled by environment. The hypothetical 2027–28 scenario retains the same model, performance and snapshot age. Signed contract references never enter prediction scores. Browser rendering is not a physical-phone or participant study.';
  $('replay-rows').innerHTML='';$('new-contract-rows').innerHTML='';
  const fit=bundle.fits[bundle.profiles[activeCase.playerId]?.prediction?.fitId],ids=new Set(fit?.trainingIds??[]);
  $('source-rows').innerHTML=data.contracts.filter(c=>ids.has(c.contract_id)).map(c=>`<tr><td>${esc(c.player)}</td><td>${displayDate(c.signedDate)}</td><td>${esc(c.first_salary_season)}</td><td>Pre-signing history</td><td>${dollars(c.first_added_year_base_salary)}</td><td><a href="${esc(c.source_url)}" target="_blank" rel="noopener">Reviewed contract source ↗</a></td></tr>`).join('');
@@ -241,7 +242,7 @@ function downloadScenario(){
  downloadJSON({project:'NBA Contract Lab',version:data.version,interfaceRevision:ui.interfaceRevision,exportedAt:new Date().toISOString(),
   target:{id:activeCase.id,player:activeCase.player,mode:activeCase.mode,firstSeason:activeCase.firstSeason},
   roster:{asOfDate:data.rosterSnapshot.asOfDate,team:activeRoster.team,source:activeRoster.source,membershipIndependentlyVerified:false},
-  model:data.model,modelSettings:{fixedRecency:0.65,playoffInfluence:0},inputProfile:bundle.profiles[activeCase.playerId],snapshotPolicy:bundle.policy,valuationScope:'Hypothetical full-season-equivalent market value; no actual next-contract, free-agent-date, future-performance or prorated-offer forecast',valueView:{mode:valuationMode,...activeValueView(),enteredCap:numeric('cap-input')*1e6,ageHeldAtSnapshot:true,performanceHeldAtSnapshot:true},baseline:prediction,contract:schedule,currentSalaryReference:ui.currentSalaryReferences?.[activeCase.playerId]??null,currentSalaryReferenceUsedForPrediction:false,limitations:data.limitations},`NBA_Contract_Lab_${activeCase.id}_P5_01.json`);
+  model:data.model,modelSettings:{fixedRecency:0.65,playoffInfluence:0},inputProfile:bundle.profiles[activeCase.playerId],snapshotPolicy:bundle.policy,valuationScope:'Hypothetical full-season-equivalent market value; no actual next-contract, free-agent-date, future-performance or prorated-offer forecast',valueView:{mode:valuationMode,...activeValueView(),enteredCap:numeric('cap-input')*1e6,ageHeldAtSnapshot:true,performanceHeldAtSnapshot:true},baseline:prediction,contract:schedule,currentSalaryReference:ui.currentSalaryReferences?.[activeCase.playerId]??null,currentSalaryReferenceUsedForPrediction:false,limitations:data.limitations},`NBA_Contract_Lab_${activeCase.id}_F6_01.json`);
 }
 function init(){
  try{
@@ -285,12 +286,13 @@ function renderViewChrome(){
 
 function renderCurrentSalaryReference(){
  const node=$('current-salary'),ref=activeRoster?ui.currentSalaryReferences?.[activeRoster.playerKey]:null;
- const known=ref&&ref.season==='2026-27'&&Number.isFinite(ref.baseSalary)&&ref.baseSalary>=0;
- node.textContent=known?dollars(ref.baseSalary):'—';
+ const amount=ref?.baseSalary??ref?.reportedSalary;
+ const known=ref&&ref.season==='2026-27'&&Number.isFinite(amount)&&amount>=0;
+ node.textContent=known?dollars(amount):(activeRoster?'Not verified':'—');
  if(known){
   node.setAttribute('href',ref.sourceURL);
-  node.setAttribute('title','Recorded 2026–27 scheduled base salary; excludes incentives and is not AAV or cap hit. Open supplied salary source.');
-  node.setAttribute('aria-label','Current 2026–27 Salary: '+dollars(ref.baseSalary)+'. Open salary source.');
+  node.setAttribute('title',(ref.referenceKind==='provider_reported_salary'?'Provider-reported 2026–27 salary reference.':'Recorded 2026–27 scheduled base salary; excludes incentives.')+' Separate from this market estimate. '+(ref.checkedOn?'Source checked '+ref.checkedOn+'.':'Retained archived reference; no new check date is claimed.'));
+  node.setAttribute('aria-label','Current 2026–27 Salary: '+dollars(amount)+'. Open salary source.');
  }else{
   node.removeAttribute('href');
   node.setAttribute('title',activeRoster?'Current-season base salary is not verified in the supplied reference records. This does not prevent a supported model estimate.':'Select a player to view an available salary reference.');

@@ -1,11 +1,42 @@
-# NBA Contract Lab — Part V, P5.01
+# NBA Contract Lab — F6.01 GitHub Pages publication
 
-Prepared November 29, 2026. Pricing model remains P4.25. Part IV stays archived at P4.31; all new responsive work and verification belong to Part V. No Notion page edits or new Part V journal text were produced.
+This publication is the supplied F6.01 standalone website. It retains the P4.25 pricing model and uses the 437-profile roster snapshot.
 
-Replace the GitHub Pages publishing directory's index.html with this complete file. It contains the app, data and styling. Other source files are provided for the editable handoff and do not have to be uploaded separately to run the website. Preserve unrelated repository files, especially any CNAME. No remote commit or deployment was performed here.
+## Publish
 
-Desktop: the contract table uses automatic column sizing and fits the panel without a forced minimum width. The tuner and breakdown stack below 1280px so a narrower laptop window has enough room; wider screens retain their two-panel layout. Mobile up to 767px keeps the wide table and sideways swipe within the table panel. Headers, seasons, full dollar values, total, AAV and X yrs remain together. No horizontal scrollbar was merely hidden to mask clipped content.
+Upload the **contents of this folder** to the repository's existing GitHub Pages publishing root (the repository root on `main`). Replace the existing `index.html`; add or update the accompanying `README.md`, `README_GITHUB.md`, `publication-manifest.json`, `F601_Build_Verification.json`, `checkpoints/`, `review/`, and `source/` paths. Keep unrelated repository files and the existing Git history. Do not upload this ZIP as the site's `index.html` and do not nest the files inside another `NBA_Contract_Lab_F601_GitHub_Upload/` directory.
 
-Open index.html locally for review. After publishing, use Export Contract and confirm the filename ends in P5_01.json; interfaceRevision inside the JSON is P5.01. Then check portrait mobile and desktop at the actual zoom level you normally use. Log actual results in review/Part_V_Manual_Checks_2026-11-29.csv. The new desktop recording is evidence of the preceding layout problem, not a rendering pass for this update.
+The existing public URL remains `https://robert-gregg-1.github.io/NBAContractLab/`. A successful GitHub Pages workflow run is required before treating the site as updated.
 
-Keep the ZIP's source/, review/ and checkpoints/ directories intact for a complete editable handoff. Run node --test source/test_ui.mjs for the DOM-adapter software checks. Browser rendering, physical-phone after-checks, actual keyboard use and final predictive/participant evaluation have separate scopes and cannot be inferred from those software checks.
+## Version and scope
+
+- Interface revision: F6.01
+- Pricing model: retained P4.25
+- Roster profiles: 437
+- Supported model estimates: 343
+- Withheld profiles: 92 missing-input holds and 2 model-coverage holds
+- Current-season salary references: 437 (reference display only; not model inputs)
+- Automated interface tests: 14 passed, 0 failed
+- Local browser workflow record: 9 scenarios, 29 assertions passed
+
+The public deployment and visible viewport/physical-phone acceptance are not asserted by the local build package. The 79-case accuracy audit remains retrospective development evidence, not a blind final predictive test.
+
+## Local checks
+
+From this folder:
+
+```sh
+node --test source/test_ui.mjs
+```
+
+To rebuild the standalone UI after a source change:
+
+```sh
+python3 source/rebuild_ui.py
+```
+
+Python 3 and `lxml` are required only for rebuilding. Opening `index.html` requires no server or package installation.
+
+## Preserved checkpoint
+
+`checkpoints/part-iii-p308/index.html` preserves the standalone P3.08 checkpoint. The archive's SHA-256 is recorded in `publication-manifest.json`.

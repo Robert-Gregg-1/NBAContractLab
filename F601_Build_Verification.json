@@ -1,0 +1,17 @@
+{
+  "version": "F6.01",
+  "baseVersion": "P4.31",
+  "rosterProfiles": 437,
+  "modelSupported": 343,
+  "modelCoverageHolds": 2,
+  "missingInputHolds": 92,
+  "salaryReferencesBefore": 280,
+  "salaryReferencesAfter": 437,
+  "newTableBaseReferences": 136,
+  "newProviderSummaryReferences": 21,
+  "noFallbackEstimates": true,
+  "historicalModelChanged": false,
+  "publicDeploymentPerformed": false,
+  "baseInterface": "P5.01 supplied file, derived from P4.31",
+  "P501AccessibilityAndResponsiveMarkupRetained": true
+}
