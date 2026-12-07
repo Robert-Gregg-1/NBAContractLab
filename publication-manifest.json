@@ -10,7 +10,7 @@
   "bannerRemoved": true,
   "footerRemoved": true,
   "summaryProseOutsideCardGrid": true,
-  "publicDeploymentPerformed": false,
+  "publicDeploymentPerformed": true,
   "browserRenderingVerified": false,
   "htmlSHA256": "193cca2cada03144b556cfa4edb246200cc6ed6d86c1a3106550007f23086392",
   "preparedDate": "2026-11-22",
@@ -56,5 +56,9 @@
   "browserPrintCapturesAvailable": true,
   "visibleViewportLayoutAcceptanceVerified": false,
   "physicalPhonePass": false,
-  "archivedSalaryReferencesFreshlyRechecked": false
+  "archivedSalaryReferencesFreshlyRechecked": false,
+  "publicDeploymentDate": "2026-12-05",
+  "publicDeploymentCommit": "47301fb5edf860aa36f1dfa4785dce1b76693dd8",
+  "publicDeploymentWorkflowRun": "47548477497",
+  "publicDeploymentUrl": "https://robert-gregg-1.github.io/NBAContractLab/"
 }
