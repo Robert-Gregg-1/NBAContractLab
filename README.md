@@ -29,6 +29,10 @@ python3 source/rebuild_ui.py
 
 Rebuilding requires Python 3 and `lxml`. The source helper retains the supplied model/data prefix while rebuilding the UI layer. The full model/data snapshot remains embedded in `index.html`.
 
-## GitHub Pages
+## GitHub Pages publication
 
-To publish this build, replace the repository-root `index.html` with this file and commit the accompanying source/review/manifest files. Keep unrelated repository files and the P3.08 historical checkpoint. Then confirm the GitHub Pages Actions workflow succeeds and inspect the deployed page while signed out. A local package or successful Node test run alone does not prove that a public deployment has completed.
+**Published:** [NBA Contract Lab — F6.01](https://robert-gregg-1.github.io/NBAContractLab/)
+
+The published F6.01 site was deployed from commit [`47301fb5edf8`](https://github.com/Robert-Gregg-1/NBAContractLab/commit/47301fb5edf860aa36f1dfa4785dce1b76693dd8). The [GitHub Pages workflow](https://github.com/Robert-Gregg-1/NBAContractLab/actions/runs/47548477497) completed successfully, including its build and deploy jobs, on December 5, 2026.
+
+For a future update, replace the repository-root `index.html` with the intended build and commit the accompanying source/review/manifest files. Keep unrelated repository files and the P3.08 historical checkpoint. Confirm that the GitHub Pages Actions workflow succeeds after each publication.
