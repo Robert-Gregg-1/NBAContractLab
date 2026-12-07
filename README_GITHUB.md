@@ -50,3 +50,6 @@ Python 3 and `lxml` are required only for rebuilding. Opening `index.html` requi
 ## Preserved checkpoint
 
 `checkpoints/part-iii-p308/index.html` preserves the standalone P3.08 checkpoint. The archive's SHA-256 is recorded in `publication-manifest.json`.
+
+
+The successful Pages workflow confirms the deployment action completed. A separate signed-out visual inspection of the rendered page is not recorded here; visible viewport and physical-phone acceptance are not claimed.
