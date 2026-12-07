@@ -36,3 +36,6 @@ Rebuilding requires Python 3 and `lxml`. The source helper retains the supplied 
 The published F6.01 site was deployed from commit [`47301fb5edf8`](https://github.com/Robert-Gregg-1/NBAContractLab/commit/47301fb5edf860aa36f1dfa4785dce1b76693dd8). The [GitHub Pages workflow](https://github.com/Robert-Gregg-1/NBAContractLab/actions/runs/47548477497) completed successfully, including its build and deploy jobs, on December 5, 2026.
 
 For a future update, replace the repository-root `index.html` with the intended build and commit the accompanying source/review/manifest files. Keep unrelated repository files and the P3.08 historical checkpoint. Confirm that the GitHub Pages Actions workflow succeeds after each publication.
+
+
+The successful Pages workflow confirms the deployment action completed. A separate signed-out visual inspection of the rendered page is not recorded here; visible viewport and physical-phone acceptance are not claimed.
