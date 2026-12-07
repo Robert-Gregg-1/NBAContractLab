@@ -11,7 +11,11 @@
   "newProviderSummaryReferences": 21,
   "noFallbackEstimates": true,
   "historicalModelChanged": false,
-  "publicDeploymentPerformed": false,
+  "publicDeploymentPerformed": true,
   "baseInterface": "P5.01 supplied file, derived from P4.31",
-  "P501AccessibilityAndResponsiveMarkupRetained": true
+  "P501AccessibilityAndResponsiveMarkupRetained": true,
+  "publicDeploymentDate": "2026-12-05",
+  "publicDeploymentCommit": "47301fb5edf860aa36f1dfa4785dce1b76693dd8",
+  "publicDeploymentWorkflowRun": "47548477497",
+  "publicDeploymentUrl": "https://robert-gregg-1.github.io/NBAContractLab/"
 }
